@@ -52,9 +52,19 @@ export const profile = {
   interested: ["영상 제작", "컬러 그레이딩", "영상 기획", "마케팅"],
   character: ["깊은", "조용한", "실행력 있는", "무모한"],
   notes: ["2026 병역명문가 선정"] as string[], // 특이사항
+  // 학점: 학기별로 추가 (예: { label: "2026-1", value: "4.5", note: "1/13" })
+  gpa: [{ label: "전체", value: "4.1 / 4.5", note: "2학년 1학기 기준" }] as { label: string; value: string; note?: string }[],
+  // 도구 숙련도: level(0~100)을 적으면 막대가 표시됨. 없으면 아래 stack 칩으로만 표시
+  tools: [
+    { name: "Premiere Pro", level: 60, abbr: "Pr", bg: "#00005b", fg: "#9999ff" },
+    { name: "DaVinci Resolve", level: 50, abbr: "Dv", bg: "#1c1c24", fg: "#f2a64a" },
+    { name: "Figma", level: 60, abbr: "F", bg: "#1e1e1e", fg: "#f24e1e" },
+    { name: "Lightroom", level: 70, abbr: "Lr", bg: "#001e36", fg: "#31a8ff" },
+  ] as { name: string; level?: number; abbr: string; bg: string; fg: string }[],
+  stack: [] as string[], // 막대 없이 칩으로만 보여줄 도구 (비워 두면 표시 안 함)
   education: [
     { year: "2027.03 ~", text: "고려대학교 세종캠퍼스 인문학과 문화산업 (제2전공)" },
-    { year: "2023.03 ~", text: "고려대학교 세종캠퍼스 글로벌경영학과 재학 (학점 4.1 / 4.5, 2학년 1학기 기준)" },
+    { year: "2023.03 ~", text: "고려대학교 세종캠퍼스 글로벌경영학과 재학" },
     { year: "2020.03 ~ 2023.02", text: "대동세무고등학교 세무회계과 졸업" },
   ] as Entry[],
   awards: [

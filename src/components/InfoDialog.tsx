@@ -94,6 +94,40 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
                 </>
               )}
             </div>
+            <aside className="about-side">
+              <h3 className="sec sec-acronym">GPA</h3>
+              {profile.gpa.length > 0 ? (
+                <ul className="gpa">
+                  {profile.gpa.map((g) => (
+                    <li key={g.label}>
+                      <span>{g.label}</span>
+                      <b>{g.value}</b>
+                      {g.note && <i>{g.note}</i>}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <Placeholder>[학점을 profile.gpa에 입력하세요]</Placeholder>
+              )}
+              <h3 className="sec">Tools</h3>
+              {profile.tools.length > 0 && (
+                <ul className="bars">
+                  {profile.tools.map((x, i) => (
+                    <li key={x.name} style={{ "--i": i } as React.CSSProperties}>
+                      <span className="tool-ic" style={{ background: x.bg, color: x.fg }} aria-hidden="true">
+                        {x.abbr}
+                      </span>
+                      <span className="tool-name">{x.name}</span>
+                      <span className="bar" role="img" aria-label={`${x.name} ${x.level}%`}>
+                        <span style={{ width: `${x.level}%` }} />
+                      </span>
+                      <b>{x.level}%</b>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {profile.stack.length > 0 && <Tags items={profile.stack} hint="" />}
+            </aside>
           </div>
         )}
 

@@ -11,6 +11,8 @@
   --line: rgba(255, 255, 255, 0.14);
   --accent: #f7b955;
   --accent-rgb: 247 185 85;
+  --w-08: rgba(255, 255, 255, 0.08);
+  --w-10: rgba(255, 255, 255, 0.1);
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
   --dur: 560ms;
 
@@ -861,14 +863,16 @@ button {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
+/* 슬림한 각진 태그 */
 .tags li {
-  padding: 12px 20px;
+  padding: 4px 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--w-3);
-  font-size: clamp(13px, 1.2vw, 16px);
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.4;
 }
 .ph {
   padding: 12px 16px;
@@ -1080,7 +1084,8 @@ button {
     white-space: nowrap;
   }
   .carousel {
-    --card-w: 64vw;
+    /* 화면 폭과 높이 둘 다 고려: 낮은 폰에서도 카드·버튼·메뉴가 겹치지 않게 */
+    --card-w: max(176px, min(64vw, calc((100dvh - 305px) / 1.66)));
   }
 }
 
@@ -1275,12 +1280,189 @@ body {
 .detail-facts dd {
   margin: 0;
 }
-.detail-text .tags li {
-  font-size: clamp(13px, 1.05vw, 15px);
-}
 
 /* About: 스크롤하면 내용이 위쪽 로고 영역과 아래쪽 메뉴 영역에서 부드럽게 사라짐 (로고는 고정) */
 .dlg-full .dlg-scroll {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 40px, #000 120px, #000 calc(100% - 140px), transparent calc(100% - 56px));
   mask-image: linear-gradient(to bottom, transparent 0, transparent 40px, #000 120px, #000 calc(100% - 140px), transparent calc(100% - 56px));
+}
+
+/* About 프로필: 사진 · 소개/학력 · 학점/도구 3단 */
+.about-profile {
+  grid-template-columns: clamp(180px, 20vw, 300px) minmax(0, 1fr) minmax(0, 0.8fr);
+}
+.about-side .sec:first-child {
+  margin-top: 0;
+}
+.gpa li {
+  display: grid;
+  grid-template-columns: clamp(64px, 6vw, 96px) auto 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+.gpa li span {
+  color: var(--fg-mute);
+}
+.gpa li b {
+  font-weight: 600;
+}
+.gpa li i {
+  font-style: normal;
+  color: var(--fg-dim);
+  font-size: 0.85em;
+}
+.bars {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(80px, 28%) 1fr auto;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(14px, 1.2vw, 17px);
+}
+.bars .bar {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--w-14);
+  overflow: hidden;
+}
+.bars .bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.bars b {
+  font-weight: 600;
+  min-width: 3ch;
+  text-align: right;
+}
+@media (max-width: 1100px) {
+  .about-profile {
+    grid-template-columns: clamp(180px, 24vw, 300px) minmax(0, 1fr);
+  }
+  .about-side {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .about-profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 약어(GPA)는 그대로 대문자 */
+.sec.sec-acronym {
+  text-transform: none;
+}
+.sec.sec-acronym::first-letter {
+  text-transform: none;
+}
+/* 프로필 3단일 때는 폭을 넓게, 학력 연도 칸은 좁게 */
+.dlg-full .dlg-scroll {
+  max-width: 1560px;
+}
+.about-main .entries li {
+  grid-template-columns: clamp(84px, 7vw, 124px) 1fr;
+}
+
+/* About 프로필 오른쪽: 학점 / 도구 숙련도 (깔끔한 한 줄 한 줄) */
+.about-side .sec {
+  margin-top: clamp(32px, 3.2vw, 48px);
+}
+.about-side .sec:first-child {
+  margin-top: 0;
+}
+.gpa {
+  display: grid;
+}
+.gpa li {
+  border-bottom: 1px solid var(--w-08);
+  padding: 12px 0;
+}
+.gpa li:last-child {
+  border-bottom: 0;
+}
+.bars {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 36px minmax(128px, 36%) 1fr 48px;
+  align-items: center;
+  column-gap: 16px;
+  padding: 10px 0;
+}
+.tool-ic {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--w-14);
+}
+.tool-name {
+  font-size: clamp(14px, 1.2vw, 17px);
+  white-space: nowrap;
+}
+.bars .bar {
+  height: 4px;
+  background: var(--w-10);
+}
+.bars .bar span {
+  transform-origin: left;
+  animation: bar-fill 0.9s var(--ease) both;
+  animation-delay: calc(0.5s + var(--i, 0) * 80ms);
+}
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bars b {
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars .bar span {
+    animation: none;
+  }
+}
+
+/* 모바일: 카드 아래에 버튼을 흐름대로 배치해 겹치지 않게, 남는 공간은 위아래로 균형 */
+@media (max-width: 700px) {
+  .carousel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    min-height: 0;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+  .stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex: none;
+    /* 가운데 카드는 확대되며 위로 살짝 올라가므로 그만큼 아래로 내려 필터와 겹치지 않게 */
+    margin-top: calc(var(--card-h) * 0.105);
+  }
+  .carousel-controls {
+    position: static;
+    flex: none;
+  }
+  .site-header {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
 }
