@@ -220,7 +220,7 @@ button {
 
 /* ---------- carousel (arc fan) ---------- */
 .carousel {
-  --card-w: clamp(200px, min(18.5vw, 31dvh), 560px);
+  --card-w: clamp(200px, min(24vw, 40dvh), 730px);
   --card-h: calc(var(--card-w) * 1.5);
   --R: calc(var(--card-h) * 3.1);
   --step: 8.4deg;
