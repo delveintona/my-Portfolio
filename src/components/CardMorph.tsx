@@ -81,6 +81,11 @@ export default function CardMorph({ project, phase, from, number, onDone }: Prop
       { opacity: to, offset: o2 },
       { opacity: to, offset: 1 },
     ];
+    // 카드의 글씨는 사진이 덮기 전에 먼저 서서히 사라지고(열 때), 닫을 때는 나중에 서서히 나타남
+    const texts = faces[0]?.querySelectorAll<HTMLElement>(".fan-top, .fan-mid, .fan-num") ?? [];
+    texts.forEach((x) =>
+      anims.push(x.animate(phase === "open" ? fade(1, 0, 0, 0.4) : fade(0, 1, 0.6, 1), opts)),
+    );
     if (photo) anims.push(photo.animate(phase === "open" ? fade(0, 1, 0.12, 0.62) : fade(1, 0, 0.38, 0.88), opts));
     geo.onfinish = () => doneRef.current();
     return () => {
