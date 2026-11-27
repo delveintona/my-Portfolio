@@ -14,7 +14,8 @@ type Props = {
 };
 
 const VISIBLE = 4; // 중앙 기준 좌우로 렌더링할 카드 수
-const THRESHOLD = 50;
+const THRESHOLD = 40;
+const MAX_SWIPE = 4; // 한 번 휙 넘겨서 지나갈 수 있는 최대 카드 수
 const WHEEL_STEP = 70; // 카드 한 장 넘기는 데 필요한 누적 휠 거리 (클수록 둔감)
 const WHEEL_COOLDOWN = 170; // ms: 한 장 넘긴 뒤 다음 장까지 최소 간격 (클수록 천천히)
 const WHEEL_MAX_PER_GESTURE = 4; // 한 번 굴려서 넘어가는 최대 카드 수
@@ -27,7 +28,9 @@ export default function ProjectCarousel({ projects, index, onIndexChange, onOpen
   const n = projects.length;
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
-  const drag = useRef({ down: false, startX: 0, moved: false });
+  const [unit, setUnit] = useState(200); // 카드 한 장 분량의 드래그 거리(px), 드래그 시작 때 측정
+  const drag = useRef({ down: false, startX: 0, moved: false, lastX: 0, lastT: 0, v: 0 });
+  const stage = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const wheel = useRef({ acc: 0, lastStep: -1e9, lastEvent: 0, count: 0, index: 0 });
 
@@ -102,12 +105,22 @@ export default function ProjectCarousel({ projects, index, onIndexChange, onOpen
     return () => el.removeEventListener("wheel", onWheel);
   }, [keyboardEnabled, index, n, onIndexChange]);
 
+  // 카드 한 장 분량의 드래그 거리(px)
+  const dragUnit = () => {
+    const card = stage.current?.querySelector<HTMLElement>(".fan-card");
+    return Math.max(80, (card?.offsetWidth ?? 240) * 0.8);
+  };
+
   const finish = () => {
     const d = drag.current;
     if (!d.down) return;
     d.down = false;
     setDragging(false);
-    if (Math.abs(dx) > THRESHOLD) go(index + (dx < 0 ? 1 : -1));
+    // 손가락을 뗀 속도까지 더해, 휙 넘기면 여러 장도 부드럽게 이어서 넘어감
+    const projected = dx / unit + (d.v * 110) / unit;
+    let steps = Math.max(-MAX_SWIPE, Math.min(MAX_SWIPE, Math.round(projected)));
+    if (steps === 0 && Math.abs(dx) > THRESHOLD) steps = dx > 0 ? 1 : -1;
+    if (steps !== 0) go(index - steps);
     setDx(0);
     // 드래그 직후 발생하는 click 무시
     setTimeout(() => (d.moved = false), 0);
@@ -120,11 +133,14 @@ export default function ProjectCarousel({ projects, index, onIndexChange, onOpen
   return (
     <section ref={section} className="carousel" aria-roledescription="carousel" aria-label="프로젝트">
       <div
+        ref={stage}
         className="stage"
         data-dragging={dragging}
+        style={{ "--drag": dragging ? Math.max(-MAX_SWIPE + 1, Math.min(MAX_SWIPE - 1, dx / unit)) : 0 } as React.CSSProperties}
         onPointerDown={(e) => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
-          drag.current = { down: true, startX: e.clientX, moved: false };
+          setUnit(dragUnit());
+          drag.current = { down: true, startX: e.clientX, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
         }}
         onPointerMove={(e) => {
           const d = drag.current;
@@ -134,13 +150,20 @@ export default function ProjectCarousel({ projects, index, onIndexChange, onOpen
             d.moved = true;
             setDragging(true);
           }
+          const now = performance.now();
+          const dt = now - d.lastT;
+          if (dt > 0) {
+            d.v = d.v * 0.6 + ((e.clientX - d.lastX) / dt) * 0.4; // px/ms, 살짝 평활화
+            d.lastX = e.clientX;
+            d.lastT = now;
+          }
           if (d.moved) setDx(delta);
         }}
         onPointerUp={finish}
         onPointerCancel={finish}
         onPointerLeave={finish}
       >
-        <div className="track" style={{ transform: `translateX(${dx * 0.35}px)` }}>
+        <div className="track">
           {projects.map((p, i) => {
             const offset = wrapOffset(i);
             if (Math.abs(offset) > VISIBLE) return null;

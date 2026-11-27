@@ -69,6 +69,7 @@ export const profile = {
   ] as Entry[],
   awards: [
     { year: "2026", text: "UIA 춘천 해커톤 우수상 — 루트임팩트 대표 (『Volume Up!』)" },
+    { year: "2026", text: "제13회 독서PT 대회 장려상 (총상금 610만원) — 고려대학교 세종학술정보원" },
     { year: "2026", text: "일경험 프로젝트 최종 발표 장려상 — 고려대학교 RISE사업단" },
     { year: "2021", text: "교내 일본어 콘텐츠 제작 장려상 — 대동세무고등학교 (「아무것도 아니야」 뮤직비디오)" },
   ] as Entry[],
@@ -174,8 +175,15 @@ export const projects: PortfolioProject[] = [
     period: "2026.07 ~ 현재",
     color: "#a8913a",
     role: ["SNS팀 팀장", "행사 촬영", "숏폼 제작"],
+    aspectRatio: "16/9",
+    thumbnail: "https://i.ytimg.com/vi/2HzQoMrPNkw/maxresdefault.jpg",
+    video: {
+      type: "youtube",
+      src: "https://www.youtube-nocookie.com/embed/2HzQoMrPNkw?autoplay=1&rel=0&modestbranding=1",
+    },
     objective: "연합 공식 SNS를 기획·운영하며 행사를 알립니다.",
-    strategy: "행사를 직접 촬영해 하이라이트와 숏폼 영상으로 제작합니다.",
+    strategy: "경주와 사회적가치페스타 현장을 스케치 촬영하고 하이라이트·숏폼 영상으로 제작합니다.",
+    links: [{ label: "YouTube에서 보기", url: "https://youtu.be/2HzQoMrPNkw" }],
     when: "2026.07 ~ 현재",
   },
   {
@@ -187,8 +195,15 @@ export const projects: PortfolioProject[] = [
     period: "2026.08 ~ 2026.10",
     color: "#9a6a82",
     role: ["전담 촬영"],
+    aspectRatio: "16/9",
+    thumbnail: "https://i.ytimg.com/vi/j1-rYxj9xmg/maxresdefault.jpg",
+    video: {
+      type: "youtube",
+      src: "https://www.youtube-nocookie.com/embed/j1-rYxj9xmg?autoplay=1&rel=0&modestbranding=1",
+    },
     objective: "응원단의 활동을 처음부터 끝까지 영상으로 기록했습니다.",
     strategy: "정기 연습부터 공연까지 2개월 동안 전담으로 촬영했습니다.",
+    links: [{ label: "YouTube에서 보기", url: "https://youtu.be/j1-rYxj9xmg" }],
     when: "2026.08 ~ 2026.10",
   },
   {

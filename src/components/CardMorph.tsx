@@ -25,8 +25,8 @@ const box = (r: DOMRect) => ({
 });
 
 /**
- * 공유 요소 전환: 카드가 상세의 미디어 자리로 날아가며 Y축으로 뒤집혀 사진으로 바뀌고,
- * 닫을 때는 반대로 사진이 뒤집히며 원래 카드 자리로 돌아간다.
+ * 공유 요소 전환: 카드가 상세의 미디어 자리로 펼쳐지며 단색 면이 사진으로 자연스럽게 바뀌고,
+ * 닫을 때는 반대로 사진이 접히며 원래 카드 자리로 돌아간다.
  */
 export default function CardMorph({ project, phase, from, number, onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
@@ -60,17 +60,31 @@ export default function CardMorph({ project, phase, from, number, onDone }: Prop
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const opts: KeyframeAnimationOptions = { duration: reduce ? 1 : MORPH_MS, easing: EASE, fill: "forwards" };
+    const mediaEl = document.querySelector<HTMLElement>("[data-morph-target]");
+    const mediaR = (mediaEl && parseFloat(getComputedStyle(mediaEl).borderTopLeftRadius)) || 22;
+    const cardR = Math.max(12, cardRect.width * 0.034);
+    const [r0, r1] = phase === "open" ? [cardR, mediaR] : [mediaR, cardR];
+
+    // 뒤집지 않고 펼침: 크기·모서리가 부드럽게 변하며 단색 면이 사진으로 크로스페이드
+    const faces = [...inn.children] as HTMLElement[];
+    const photo = faces[1];
+    const anims: Animation[] = [];
     const geo = el.animate([box(a), box(b)], opts);
-    const rot = inn.animate(
-      phase === "open"
-        ? [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }]
-        : [{ transform: "rotateY(180deg)" }, { transform: "rotateY(0deg)" }],
-      opts,
-    );
+    anims.push(geo);
+    for (const f of faces) {
+      anims.push(f.animate([{ borderRadius: `${r0}px` }, { borderRadius: `${r1}px` }], opts));
+    }
+    // 사진 면이 위에서 서서히 덮으므로 아래 단색 면은 그대로 둬도 뒤가 비치지 않음
+    const fade = (from: number, to: number, o1: number, o2: number) => [
+      { opacity: from, offset: 0 },
+      { opacity: from, offset: o1 },
+      { opacity: to, offset: o2 },
+      { opacity: to, offset: 1 },
+    ];
+    if (photo) anims.push(photo.animate(phase === "open" ? fade(0, 1, 0.12, 0.62) : fade(1, 0, 0.38, 0.88), opts));
     geo.onfinish = () => doneRef.current();
     return () => {
-      geo.cancel();
-      rot.cancel();
+      for (const an of anims) an.cancel();
     };
   }, [phase, from, project.id]);
 

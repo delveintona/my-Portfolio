@@ -145,17 +145,23 @@ button {
 }
 .site-meta {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.4vw;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.5em;
+  white-space: nowrap;
+  flex: none;
+  font-size: clamp(11px, 0.95vw, 30px);
 }
 .site-label {
-  font-size: clamp(11px, 0.95vw, 30px);
+  font-size: 1em;
   font-weight: 700;
   color: var(--accent);
+  white-space: nowrap;
 }
 .site-name {
-  font-size: clamp(12px, 0.95vw, 30px);
+  font-size: 1em;
+  white-space: nowrap;
 }
 
 /* ---------- filters ---------- */
@@ -214,10 +220,10 @@ button {
 
 /* ---------- carousel (arc fan) ---------- */
 .carousel {
-  --card-w: clamp(200px, 21.9vw, 620px);
+  --card-w: clamp(200px, min(18.5vw, 31dvh), 560px);
   --card-h: calc(var(--card-w) * 1.5);
-  --R: calc(var(--card-h) * 2.8);
-  --step: 9deg;
+  --R: calc(var(--card-h) * 3.1);
+  --step: 8.4deg;
   --face-r: max(12px, calc(var(--card-w) * 0.034));
   position: relative;
   flex: 1;
@@ -227,7 +233,7 @@ button {
 }
 @media (max-width: 700px) {
   .carousel {
-    --card-w: 58vw;
+    --card-w: 54vw;
     --R: calc(var(--card-h) * 2.1);
     --step: 8deg;
     min-height: 500px;
@@ -238,7 +244,7 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: clamp(40px, 7.5vw, 260px);
+  top: clamp(24px, calc(24dvh - 95px), 230px);
   height: var(--card-h);
   touch-action: pan-y;
   user-select: none;
@@ -272,8 +278,8 @@ button {
   color: var(--ink-hi);
   text-align: left;
   transform-origin: 50% calc(var(--card-h) * 0.5 + var(--R));
-  transform: rotate(calc(var(--o) * var(--step)));
-  scale: calc(1 + (1 - min(var(--ao), 1)) * 0.04);
+  transform: rotate(calc((var(--o) + var(--drag, 0)) * var(--step)));
+  scale: calc(1 + (1 - min(abs(var(--o) + var(--drag, 0)), 1)) * 0.04);
   transition:
     transform var(--dur) var(--ease),
     scale var(--dur) var(--ease),
@@ -304,20 +310,17 @@ button {
   box-shadow: 0 18px 44px -16px var(--k-60);
 }
 
-/* 상세로 날아가는 고스트 카드 (Y축으로 뒤집혀 사진으로 바뀜) */
+/* 상세로 펼쳐지는 고스트 카드 (단색 면 → 사진 크로스페이드) */
 .ghost {
   position: fixed;
   z-index: 66;
   pointer-events: none;
-  perspective: 1600px;
 }
 .ghost-inner {
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
 }
 .face-photo {
-  transform: rotateY(180deg);
   background: var(--photo-bg);
   box-shadow: 0 24px 60px -20px var(--k-70);
 }
@@ -1078,14 +1081,16 @@ button {
     padding: 4px;
   }
   .filter-tab {
-    flex: 0 0 auto;
-    padding: 8px 16px;
-    font-size: 12px;
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-align: center;
     white-space: nowrap;
   }
   .carousel {
     /* 화면 폭과 높이 둘 다 고려: 낮은 폰에서도 카드·버튼·메뉴가 겹치지 않게 */
-    --card-w: max(176px, min(64vw, calc((100dvh - 305px) / 1.66)));
+    --card-w: max(160px, min(54vw, calc((100dvh - 305px) / 1.66)));
   }
 }
 
@@ -1204,7 +1209,7 @@ body {
 }
 @media (max-width: 700px) {
   .filter-tab {
-    letter-spacing: 0.1em;
+    letter-spacing: 0.05em;
   }
 }
 
@@ -1444,8 +1449,9 @@ body {
   .carousel {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 28px;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-top: clamp(4px, 2dvh, 20px);
     min-height: 0;
     padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
