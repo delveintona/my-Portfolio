@@ -1479,3 +1479,31 @@ body {
   word-break: keep-all;
   text-wrap: balance;
 }
+
+/* 웹사이트 프로젝트: 사진이 곧 사이트 링크 */
+.vp-site {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  color: inherit;
+}
+.vp-visit {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-hi);
+  background: var(--k-70);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.vp-site:hover .vp-visit,
+.vp-site:focus-visible .vp-visit {
+  background: var(--accent);
+  color: #111;
+  transform: translateY(-2px);
+}
