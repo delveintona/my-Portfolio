@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { PortfolioProject } from "@/data/portfolio";
 import { cardColor } from "@/lib/contrast";
 
@@ -15,7 +16,20 @@ type Props = {
 /** 카드 앞면 (캐러셀 카드와 전환용 고스트 카드가 공유) */
 export function CardFace({ project, number }: { project: PortfolioProject; number: string }) {
   return (
-    <span className="face face-front">
+    <span className={"face face-front" + (project.video && (project.video.poster ?? project.thumbnail) ? " has-scene" : "")}>
+      {project.video && (project.video.poster ?? project.thumbnail) && (
+        <>
+          <Image
+            src={(project.video.poster ?? project.thumbnail) as string}
+            alt=""
+            fill
+            sizes="(max-width: 700px) 54vw, 420px"
+            className="card-bg"
+            draggable={false}
+          />
+          <span className="card-tint" aria-hidden="true" />
+        </>
+      )}
       <span className="fan-top">
         <span className="fan-cat">{project.eyebrow ?? project.category}</span>
         {project.period && <span className="fan-period">{project.period}</span>}
