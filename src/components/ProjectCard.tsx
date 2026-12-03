@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@/data/portfolio";
 import { cardColor } from "@/lib/contrast";
 
@@ -14,7 +15,16 @@ type Props = {
 };
 
 /** 카드 앞면 (캐러셀 카드와 전환용 고스트 카드가 공유) */
-export function CardFace({ project, number }: { project: PortfolioProject; number: string }) {
+export function CardFace({
+  project,
+  number,
+  previewSrc,
+}: {
+  project: PortfolioProject;
+  number: string;
+  previewSrc?: string; // 가운데 카드일 때만: 소리 없이 자동 재생되는 미리보기
+}) {
+  const [ready, setReady] = useState(false);
   return (
     <span className={"face face-front" + (project.video && (project.video.poster ?? project.thumbnail) ? " has-scene" : "")}>
       {project.video && (project.video.poster ?? project.thumbnail) && (
@@ -27,6 +37,19 @@ export function CardFace({ project, number }: { project: PortfolioProject; numbe
             className="card-bg"
             draggable={false}
           />
+          {previewSrc && (
+            <iframe
+              className="card-preview"
+              data-ready={ready}
+              src={previewSrc}
+              title=""
+              tabIndex={-1}
+              aria-hidden="true"
+              allow="autoplay; encrypted-media"
+              referrerPolicy="strict-origin-when-cross-origin"
+              onLoad={() => setTimeout(() => setReady(true), 900)}
+            />
+          )}
           <span className="card-tint" aria-hidden="true" />
         </>
       )}
@@ -43,10 +66,38 @@ export function CardFace({ project, number }: { project: PortfolioProject; numbe
   );
 }
 
+/** 유튜브 영상이면 소리 없는 반복 재생용 임베드 주소 */
+function previewUrl(p: PortfolioProject) {
+  const src = p.video?.src;
+  if (!src) return undefined;
+  try {
+    const u = new URL(src);
+    if (u.protocol !== "https:" || u.hostname !== "www.youtube-nocookie.com") return undefined;
+    const id = u.pathname.split("/").pop();
+    if (!id) return undefined;
+    return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&fs=0`;
+  } catch {
+    return undefined;
+  }
+}
+
 /** 메인 카드: 단색 면. 누르면 상세로 날아가며 뒤집혀 사진으로 바뀜 (CardMorph) */
 export default function ProjectCard({ project, offset, total, position, hidden, onSelect }: Props) {
   const active = offset === 0;
   const number = String(position + 1).padStart(2, "0");
+
+  // 가운데에 잠깐 머물면 소리 없이 영상 미리보기 재생 (빠르게 넘길 때는 만들지 않음)
+  const [dwell, setDwell] = useState(false);
+  useEffect(() => {
+    if (!active || hidden) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(() => setDwell(true), 700);
+    return () => {
+      clearTimeout(id);
+      setDwell(false);
+    };
+  }, [active, hidden]);
+  const previewSrc = dwell ? previewUrl(project) : undefined;
 
   return (
     <button
@@ -72,7 +123,7 @@ export default function ProjectCard({ project, offset, total, position, hidden, 
       }
       onClick={(e) => onSelect(e.currentTarget.querySelector<HTMLElement>(".face-front") ?? e.currentTarget)}
     >
-      <CardFace project={project} number={number} />
+      <CardFace key={previewSrc ? "p" : "s"} project={project} number={number} previewSrc={previewSrc} />
     </button>
   );
 }

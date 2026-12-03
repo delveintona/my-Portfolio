@@ -1549,3 +1549,22 @@ body {
 .face-front.has-scene .fan-num {
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
 }
+
+/* 가운데 카드의 자동 재생 미리보기: 가로 영상을 세로 카드에 꽉 채워 중앙을 보여 줌 */
+.face-front .card-preview {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: calc(var(--card-h, 400px) * 1.7778);
+  max-width: none;
+  border: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+.face-front .card-preview[data-ready="true"] {
+  opacity: 1;
+}
