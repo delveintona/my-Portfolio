@@ -21,18 +21,28 @@ type Props = {
 
 /** 왼쪽 사진/영상은 고정, 오른쪽 글만 따로 스크롤 */
 export default function ProjectDetailDialog({ project, mediaHidden, onCloseStart, onClose }: Props) {
-  const { objective, strategy, outcome, tools, links, awards, role, when, description } = project;
+  const { objective, strategy, outcome, tools, links, awards, role, when, description, extraMedia } = project;
 
   return (
     <Dialog label={project.title} onClose={onClose} onCloseStart={onCloseStart} exitMs={MORPH_MS + 60} wide>
       <article className="detail">
-        <div
-          className="detail-media"
-          data-morph-target
-          data-hidden={mediaHidden}
-          data-vertical={isVertical(project.aspectRatio)}
-        >
-          <VideoPlayer project={project} />
+        <div className="detail-left">
+          <div
+            className="detail-media"
+            data-morph-target
+            data-hidden={mediaHidden}
+            data-vertical={isVertical(project.aspectRatio)}
+          >
+            <VideoPlayer project={project} />
+          </div>
+          {extraMedia && (
+            <div className="detail-media detail-media-extra" data-hidden={mediaHidden}>
+              <p className="detail-media-label">{extraMedia.label}</p>
+              <VideoPlayer
+                project={{ ...project, video: extraMedia.video, thumbnail: extraMedia.thumbnail, aspectRatio: extraMedia.aspectRatio ?? "16/9", links: undefined }}
+              />
+            </div>
+          )}
         </div>
 
         <div className="detail-text">

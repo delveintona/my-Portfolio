@@ -36,8 +36,8 @@ export default function VideoPlayer({ project }: { project: PortfolioProject }) 
     <div className="vp-fill" style={{ "--c": fill } as React.CSSProperties} />
   );
 
-  // 영상이 없는 웹사이트 프로젝트: 사진을 누르면 해당 사이트가 새 탭으로 열림
-  const siteUrl = !video ? project.links?.find((l) => l.url.startsWith("https://"))?.url : undefined;
+  // 영상이 없는 웹사이트 프로젝트: 사진을 누르면 해당 사이트(또는 발표 자료)가 새 탭으로 열림
+  const siteUrl = !video ? project.links?.find((l) => (l.url.startsWith("https://") || l.url.startsWith("/apro/")))?.url : undefined;
   if (siteUrl) {
     return (
       <a
@@ -51,7 +51,7 @@ export default function VideoPlayer({ project }: { project: PortfolioProject }) 
       >
         {posterEl}
         <span className="vp-visit" aria-hidden="true">
-          사이트 열기 ↗
+          {siteUrl.startsWith("/apro/") ? "발표 자료 열기 ↗" : "사이트 열기 ↗"}
         </span>
       </a>
     );

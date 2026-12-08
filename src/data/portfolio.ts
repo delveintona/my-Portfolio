@@ -37,6 +37,13 @@ export type PortfolioProject = {
   credits?: string[];
   stills?: string[];
   links?: { label: string; url: string }[];
+  /** 상세 화면에서 대표 사진/영상 아래에 하나 더 붙는 미디어 칸 (예: 발표 영상) */
+  extraMedia?: {
+    label: string;
+    thumbnail: string;
+    aspectRatio?: `${number}/${number}`;
+    video: { type: "youtube" | "vimeo" | "file"; src: string; poster?: string };
+  };
   featured?: boolean;
 };
 
@@ -68,6 +75,8 @@ export const profile = {
     { year: "2020.03 ~ 2023.02", text: "대동세무고등학교 세무회계과 졸업" },
   ] as Entry[],
   awards: [
+    { year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위) — 카카오임팩트 × 고려대학교 세종캠퍼스 (Apro)" },
+    { year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 우수상 — 중국 칭다오 성과공유회 (팀 온동네)" },
     { year: "2026", text: "UIA 춘천 해커톤 우수상 — 루트임팩트 대표 (『Volume Up!』)" },
     { year: "2026", text: "제13회 독서PT 대회 장려상 (총상금 610만원) — 고려대학교 세종학술정보원" },
     { year: "2026", text: "일경험 프로젝트 최종 발표 장려상 — 고려대학교 RISE사업단" },
@@ -90,6 +99,7 @@ export const profile = {
     { year: "창업캠프", text: "Union 창업 캠프 · UI/UX 창업 캠프" },
   ] as Entry[],
   experience: [
+    { year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 — 공모전 선정 후 중국 칭다오에서 중국 대학과 영어로 성과공유회 진행, 우수상" },
     { year: "2026.07 ~", text: "UIA SNS팀 팀장 — 9개 대학 11개 캠퍼스 연합 공식 SNS 기획·운영, 행사 촬영 및 하이라이트·숏폼 제작" },
     { year: "2026.08 ~ 10", text: "고연전 불꽃응원단 전담 촬영 — 정기 연습부터 공연까지 활동 전 과정 기록" },
     { year: "2026.06 ~ 07", text: "세종테크노파크 일경험 프로젝트 2주 인턴 — 세종시 지역 기업 지원사업의 강점·문제점 분석 및 개선안 도출, 최종 발표 장려상" },
@@ -228,7 +238,6 @@ export const projects: PortfolioProject[] = [
     objective: "『늪에 비친 새』와 미국 단편영화, 두 작품의 촬영팀으로 참여했습니다.",
     strategy: "현장 촬영을 도우며 한 컷을 만들기 위해 팀이 움직이는 방식을 익혔습니다.",
     outcome: "두 작품 모두 공개 전입니다.",
-    featured: true,
   },
   {
     id: "commercial-camera",
@@ -242,7 +251,6 @@ export const projects: PortfolioProject[] = [
     projectType: "client",
     objective: "리코브, 아큐브, 도화엔지니어링 광고 3건에 촬영팀으로 참여했습니다.",
     strategy: "정해진 시간 안에 컷을 확보해야 하는 광고 현장의 촬영 흐름을 경험했습니다.",
-    featured: true,
   },
   {
     id: "babsikgi",
@@ -255,7 +263,6 @@ export const projects: PortfolioProject[] = [
     role: ["촬영감독"],
     objective: "결 스튜디오 단편영화에서 촬영감독을 맡았습니다.",
     strategy: "작품 분위기에 맞는 구도와 촬영 방식을 정하고 현장 촬영을 이끌었습니다.",
-    featured: true,
   },
   {
     id: "sindorim-psycho",
@@ -268,7 +275,6 @@ export const projects: PortfolioProject[] = [
     role: ["촬영감독"],
     objective: "결 스튜디오 단편영화에서 촬영감독을 맡았습니다.",
     strategy: "장면의 긴장감을 살리는 카메라 움직임과 구도를 설계했습니다.",
-    featured: true,
   },
   {
     id: "short-film-directing",
@@ -305,22 +311,23 @@ export const projects: PortfolioProject[] = [
     eyebrow: "Youth Culture Living Lab",
     subtitle: "대학생 크루와 공연동아리가 함께 만드는 청소년 문화 리빙랩",
     category: "기획",
-    period: "2026 · 2차 발표평가",
+    period: "2026 · 우수상",
     color: "#2f9e8f",
     projectType: "collaboration",
     role: ["기획", "조사", "설계", "발표 자료 제작"],
     objective: "학교 무대 다음으로 가는 길을 모르는 공연동아리 청소년의 막막함을 풀어 줍니다.",
     strategy: "대학생 크루와 한 팀이 되어 대학 축제 무대를 활용하고, 리빙랩 5단계로 검증합니다.",
-    outcome: "2026 세종한두리캠퍼스 글로벌 리빙랩 공모전 2차 발표평가 진출 (팀 온동네).",
+    outcome: "2026 세종한두리캠퍼스 글로벌 리빙랩에 선정되어 우수상으로 마무리했습니다. 중국 칭다오에서 중국 대학과 영어로 성과공유회를 진행했습니다. (팀 온동네)",
+    awards: [{ year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 우수상" }],
     when: "2026",
   },
   {
     id: "apro",
-    title: "Apro",
+    title: "카카오 임팩트 x 고려대학교 세종캠퍼스 Apro 프로젝트",
     eyebrow: "Tech for Impact · Dashboard",
     subtitle: "난민 법률지원 실무자를 위한 인테이크 대시보드",
     category: "vibe coding",
-    period: "2026.12",
+    period: "2026.12 · 사회가치상",
     color: "#a8700f",
     projectType: "collaboration",
     role: ["영상", "PT 자료 제작", "기획", "개발"],
@@ -330,6 +337,20 @@ export const projects: PortfolioProject[] = [
     strategy: "현장 리서치와 두 차례 현장 시연을 거치며 담당 사건, 확인 대기, 보완 요청, 사건 기록 DB로 이어지는 화면을 만들었습니다. 5명이 한 팀(Upheal)으로 일했습니다.",
     outcome: "사전 설문에서 접수 자료 정리에 3주 넘게 걸린다는 응답이 93%였고, 76%가 비용을 내고서라도 쓰겠다고 답했습니다.",
     tools: ["Claude", "Vercel", "Supabase", "Premiere Pro", "Figma"],
+    awards: [{ year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위)" }],
+    extraMedia: {
+      label: "발표 영상",
+      aspectRatio: "16/9",
+      thumbnail: "/projects/apro-video.webp",
+      video: {
+        type: "youtube",
+        src: "https://www.youtube-nocookie.com/embed/Lk3YFUCXotQ?autoplay=1&rel=0&modestbranding=1",
+      },
+    },
+    links: [
+      { label: "최종 발표 자료 열기", url: "/apro/index.html" },
+      { label: "YouTube에서 보기", url: "https://youtu.be/Lk3YFUCXotQ" },
+    ],
     when: "2026",
   },
   {

@@ -1196,7 +1196,7 @@ body {
 
 /* 상세: 글이 길어 스크롤해도 사진/영상은 위에 붙어 따라옴 */
 @media (min-width: 861px) {
-  .detail-media {
+  .detail-left {
     position: sticky;
     top: 8px;
   }
@@ -1259,7 +1259,7 @@ body {
     height: 100%;
     align-items: start;
   }
-  .detail-media {
+  .detail-left {
     position: static;
     margin-top: clamp(48px, 12vh, 140px);
   }
@@ -1567,4 +1567,18 @@ body {
 }
 .face-front .card-preview[data-ready="true"] {
   opacity: 1;
+}
+
+/* 상세 왼쪽: 대표 사진/영상 + 아래에 하나 더 */
+.detail-left {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.detail-media-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
