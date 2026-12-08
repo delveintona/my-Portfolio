@@ -128,6 +128,7 @@ export const projectTypeLabel: Record<NonNullable<PortfolioProject["projectType"
 export const projects: PortfolioProject[] = [
   {
     id: "kookmin-80",
+    cardImage: "/projects/kookmin-80-card.webp",
     title: "국민대 80주년 홍보영상",
     eyebrow: "Promo Film · Shoot, Edit, Grade",
     subtitle: "촬영 · 편집 · 색보정",
@@ -191,6 +192,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "koyeon-cheer",
+    cardImage: "/projects/koyeon-cheer-card.webp",
     title: "고연전 불꽃응원단 전담 촬영",
     eyebrow: "Documentation · Cheer Squad",
     subtitle: "응원단 활동 전 과정 기록",
@@ -212,6 +214,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "music-video-nothing",
+    cardImage: "/projects/mv-nothing-card.webp",
     title: "「아무것도 아니야」 뮤직비디오",
     eyebrow: "Music Video · School Project",
     subtitle: "일본어 콘텐츠 제작 과제",
@@ -268,6 +271,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "short-film-camera",
+    cardImage: "/projects/short-film-camera-card.webp",
     title: "단편영화 촬영팀",
     eyebrow: "Short Film · Camera Team",
     subtitle: "단편영화 2건 참여",
@@ -281,6 +285,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "commercial-camera",
+    cardImage: "/projects/commercial-camera-card.webp",
     title: "상업 광고 촬영팀",
     eyebrow: "Commercial · Camera Team",
     subtitle: "리코브 · 아큐브 · 도화엔지니어링",
@@ -294,6 +299,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "babsikgi",
+    cardImage: "/projects/babsikgi-card.webp",
     title: "『밥 식기 전에 들어와』",
     eyebrow: "Short Film · Director of Photography",
     subtitle: "결 스튜디오 단편영화",
@@ -306,6 +312,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "sindorim-psycho",
+    cardImage: "/projects/sindorim-psycho-card.webp",
     title: "『신도림 사이코』",
     eyebrow: "Short Film · Director of Photography",
     subtitle: "결 스튜디오 단편영화",
@@ -318,6 +325,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "short-film-directing",
+    cardImage: "/projects/short-film-directing-card.webp",
     title: "『청소』",
     eyebrow: "Short Film · Directing Team",
     subtitle: "단편영화 연출팀",
@@ -330,6 +338,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "volume-up",
+    cardImage: "/projects/volume-up-card.webp",
     title: "Volume Up!",
     eyebrow: "Public Service Design",
     subtitle: "청소년이 소리를 고르고 직접 운영하는 청소년도서관 2층",
@@ -386,6 +395,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "solopd",
+    cardImage: "/projects/solopd-card.webp",
     title: "솔로PD",
     eyebrow: "AI Prompter · Web",
     subtitle: "1인 유튜버를 위한 실시간 AI 독백 프롬프터",
@@ -405,6 +415,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "drivers-guide",
+    cardImage: "/projects/drivers-guide-card.webp",
     title: "운전병 가이드",
     eyebrow: "Driving Simulator · Web",
     subtitle: "운전병을 위한 차폭감 가이드 웹",
@@ -424,6 +435,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "diary-alarm",
+    cardImage: "/projects/diary-alarm-card.webp",
     title: "일기와 알람",
     eyebrow: "Diary & Alarm · Mobile App",
     subtitle: "계획을 써야 꺼지는 알람 + 일기 기반 음악 생성",

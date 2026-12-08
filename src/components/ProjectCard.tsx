@@ -100,7 +100,8 @@ export default function ProjectCard({ project, offset, total, position, hidden, 
       setDwell(false);
     };
   }, [active, hidden]);
-  const previewSrc = dwell ? previewUrl(project) : undefined;
+  // 로고(cardImage)를 지정한 카드는 영상이 로고를 덮지 않도록 미리보기를 켜지 않음
+  const previewSrc = dwell && !project.cardImage ? previewUrl(project) : undefined;
 
   return (
     <button
