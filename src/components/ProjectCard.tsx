@@ -25,12 +25,15 @@ export function CardFace({
   previewSrc?: string; // 가운데 카드일 때만: 소리 없이 자동 재생되는 미리보기
 }) {
   const [ready, setReady] = useState(false);
+  // 카드 면에 깔 콘텐츠: 지정한 이미지 > 영상 포스터 > 대표 사진(웹사이트 화면 등)
+  const sceneSrc =
+    project.cardImage ?? project.video?.poster ?? (project.video || project.category === "vibe coding" ? project.thumbnail : undefined);
   return (
-    <span className={"face face-front" + (project.video && (project.video.poster ?? project.thumbnail) ? " has-scene" : "")}>
-      {project.video && (project.video.poster ?? project.thumbnail) && (
+    <span className={"face face-front" + (sceneSrc ? " has-scene" : "")}>
+      {sceneSrc && (
         <>
           <Image
-            src={(project.video.poster ?? project.thumbnail) as string}
+            src={sceneSrc}
             alt=""
             fill
             sizes="(max-width: 700px) 54vw, 420px"

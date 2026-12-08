@@ -37,6 +37,10 @@ export type PortfolioProject = {
   credits?: string[];
   stills?: string[];
   links?: { label: string; url: string }[];
+  /** 다른 카테고리 탭에도 함께 보이게 */
+  alsoIn?: string[];
+  /** 카드 앞면에 영상 한 장면처럼 깔 이미지 (영상 카드와 같은 투명 유리 모양) */
+  cardImage?: string;
   /** 상세 화면에서 대표 사진/영상 아래에 하나 더 붙는 미디어 칸 (예: 발표 영상) */
   extraMedia?: {
     label: string;
@@ -144,6 +148,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "hwayangyeonhwa",
+    cardImage: "/projects/hwayang-card.webp",
     title: "화양연화 프로젝트",
     eyebrow: "Project · Planning to Follow-up Film",
     subtitle: "가게 섭외부터 후속 영상까지",
@@ -169,6 +174,7 @@ export const projects: PortfolioProject[] = [
     subtitle: "9개 대학 11개 캠퍼스 연합 · SNS팀 팀장",
     category: "촬영",
     period: "2026.07 ~ 현재",
+    cardImage: "/projects/uia-card.webp",
     color: "#a8913a",
     role: ["SNS팀 팀장", "행사 촬영", "숏폼 제작", "편집"],
     tools: ["Premiere Pro"],
@@ -225,6 +231,40 @@ export const projects: PortfolioProject[] = [
     links: [{ label: "YouTube에서 보기", url: "https://youtu.be/l3m2M3JunP0" }],
     awards: [{ year: "2021", text: "교내 일본어 콘텐츠 제작 장려상 — 대동세무고등학교" }],
     when: "2021",
+  },
+  {
+    id: "apro",
+    title: "카카오 임팩트 x 고려대학교 세종캠퍼스 Apro 프로젝트",
+    eyebrow: "Tech for Impact · Dashboard",
+    subtitle: "난민 법률지원 실무자를 위한 인테이크 대시보드",
+    category: "vibe coding",
+    alsoIn: ["촬영"],
+    cardImage: "/projects/apro-logo.webp",
+    period: "2026.12 · 사회가치상",
+    color: "#a8700f",
+    projectType: "collaboration",
+    role: ["영상", "PT 자료 제작", "기획", "개발"],
+    thumbnail: "/projects/apro.webp",
+    aspectRatio: "16/9",
+    objective: "카카오임팩트 Tech for Impact에서 공익법센터 어필과 함께, 난민 법률지원 실무자가 접수 자료를 정리하는 시간을 줄이는 도구를 만들었습니다.",
+    strategy: "현장 리서치와 두 차례 현장 시연을 거치며 담당 사건, 확인 대기, 보완 요청, 사건 기록 DB로 이어지는 화면을 만들었습니다. 5명이 한 팀(Upheal)으로 일했습니다.",
+    outcome: "사전 설문에서 접수 자료 정리에 3주 넘게 걸린다는 응답이 93%였고, 76%가 비용을 내고서라도 쓰겠다고 답했습니다.",
+    tools: ["Claude", "Vercel", "Supabase", "Premiere Pro", "Figma"],
+    awards: [{ year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위)" }],
+    extraMedia: {
+      label: "발표 영상",
+      aspectRatio: "16/9",
+      thumbnail: "/projects/apro-video.webp",
+      video: {
+        type: "youtube",
+        src: "https://www.youtube-nocookie.com/embed/Lk3YFUCXotQ?autoplay=1&rel=0&modestbranding=1",
+      },
+    },
+    links: [
+      { label: "최종 발표 자료 열기", url: "/apro/index.html" },
+      { label: "YouTube에서 보기", url: "https://youtu.be/Lk3YFUCXotQ" },
+    ],
+    when: "2026",
   },
   {
     id: "short-film-camera",
@@ -317,40 +357,12 @@ export const projects: PortfolioProject[] = [
     role: ["기획", "조사", "설계", "발표 자료 제작"],
     objective: "학교 무대 다음으로 가는 길을 모르는 공연동아리 청소년의 막막함을 풀어 줍니다.",
     strategy: "대학생 크루와 한 팀이 되어 대학 축제 무대를 활용하고, 리빙랩 5단계로 검증합니다.",
+    thumbnail: "/projects/rookie-label.webp",
+    cardImage: "/projects/rookie-card.webp",
+    aspectRatio: "16/9",
+    links: [{ label: "발표 자료 열기", url: "/rookie-label/index.html" }],
     outcome: "2026 세종한두리캠퍼스 글로벌 리빙랩에 선정되어 우수상으로 마무리했습니다. 중국 칭다오에서 중국 대학과 영어로 성과공유회를 진행했습니다. (팀 온동네)",
     awards: [{ year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 우수상" }],
-    when: "2026",
-  },
-  {
-    id: "apro",
-    title: "카카오 임팩트 x 고려대학교 세종캠퍼스 Apro 프로젝트",
-    eyebrow: "Tech for Impact · Dashboard",
-    subtitle: "난민 법률지원 실무자를 위한 인테이크 대시보드",
-    category: "vibe coding",
-    period: "2026.12 · 사회가치상",
-    color: "#a8700f",
-    projectType: "collaboration",
-    role: ["영상", "PT 자료 제작", "기획", "개발"],
-    thumbnail: "/projects/apro.webp",
-    aspectRatio: "16/9",
-    objective: "카카오임팩트 Tech for Impact에서 공익법센터 어필과 함께, 난민 법률지원 실무자가 접수 자료를 정리하는 시간을 줄이는 도구를 만들었습니다.",
-    strategy: "현장 리서치와 두 차례 현장 시연을 거치며 담당 사건, 확인 대기, 보완 요청, 사건 기록 DB로 이어지는 화면을 만들었습니다. 5명이 한 팀(Upheal)으로 일했습니다.",
-    outcome: "사전 설문에서 접수 자료 정리에 3주 넘게 걸린다는 응답이 93%였고, 76%가 비용을 내고서라도 쓰겠다고 답했습니다.",
-    tools: ["Claude", "Vercel", "Supabase", "Premiere Pro", "Figma"],
-    awards: [{ year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위)" }],
-    extraMedia: {
-      label: "발표 영상",
-      aspectRatio: "16/9",
-      thumbnail: "/projects/apro-video.webp",
-      video: {
-        type: "youtube",
-        src: "https://www.youtube-nocookie.com/embed/Lk3YFUCXotQ?autoplay=1&rel=0&modestbranding=1",
-      },
-    },
-    links: [
-      { label: "최종 발표 자료 열기", url: "/apro/index.html" },
-      { label: "YouTube에서 보기", url: "https://youtu.be/Lk3YFUCXotQ" },
-    ],
     when: "2026",
   },
   {
@@ -360,6 +372,7 @@ export const projects: PortfolioProject[] = [
     subtitle: "현장 경험과 촬영 기술을 한 페이지로",
     category: "vibe coding",
     period: "WEB",
+    cardImage: "/projects/youngsang-card.webp",
     color: "#3f6e8c",
     projectType: "personal",
     role: ["기획", "디자인", "개발"],

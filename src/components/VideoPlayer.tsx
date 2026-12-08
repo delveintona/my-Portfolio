@@ -5,6 +5,11 @@ import { useState } from "react";
 import type { PortfolioProject } from "@/data/portfolio";
 import { cardColor } from "@/lib/contrast";
 
+/** 사이트 안에 넣어 둔 발표 자료(/폴더/index.html) */
+function isLocalDeck(url: string) {
+  return url.startsWith("/") && !url.startsWith("//") && url.endsWith(".html");
+}
+
 function isSafeEmbed(url: string) {
   try {
     const u = new URL(url);
@@ -37,7 +42,7 @@ export default function VideoPlayer({ project }: { project: PortfolioProject }) 
   );
 
   // 영상이 없는 웹사이트 프로젝트: 사진을 누르면 해당 사이트(또는 발표 자료)가 새 탭으로 열림
-  const siteUrl = !video ? project.links?.find((l) => (l.url.startsWith("https://") || l.url.startsWith("/apro/")))?.url : undefined;
+  const siteUrl = !video ? project.links?.find((l) => (l.url.startsWith("https://") || isLocalDeck(l.url)))?.url : undefined;
   if (siteUrl) {
     return (
       <a
@@ -51,7 +56,7 @@ export default function VideoPlayer({ project }: { project: PortfolioProject }) 
       >
         {posterEl}
         <span className="vp-visit" aria-hidden="true">
-          {siteUrl.startsWith("/apro/") ? "발표 자료 열기 ↗" : "사이트 열기 ↗"}
+          {isLocalDeck(siteUrl) ? "발표 자료 열기 ↗" : "사이트 열기 ↗"}
         </span>
       </a>
     );

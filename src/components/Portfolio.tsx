@@ -24,7 +24,7 @@ export default function Portfolio() {
   const [panel, setPanel] = useState<"about" | "contact" | null>(null);
 
   const projects = useMemo(
-    () => (category === "All" ? all : all.filter((p) => p.category === category)),
+    () => (category === "All" ? all : all.filter((p) => p.category === category || p.alsoIn?.includes(category))),
     [all, category],
   );
   const detail = projects.find((p) => p.id === detailId) ?? null;
