@@ -48,8 +48,17 @@ const CATEGORY_ICON: Record<string, React.ReactNode> = {
 /** 카드 왼쪽 위: 이 프로젝트가 속한 분야 아이콘 (여러 분야면 여러 개) */
 function CategoryIcons({ project }: { project: PortfolioProject }) {
   const cats = [project.category, ...(project.alsoIn ?? [])];
+  const awarded = (project.awards?.length ?? 0) > 0;
   return (
     <span className="fan-icons">
+      {awarded && (
+        <span className="fan-icon fan-icon-award" title="수상">
+          <svg {...ICON_PROPS}>
+            <path d="M3.5 8.5 7.6 12 12 5.5l4.4 6.5 4.1-3.5-1.7 9.5H5.2z" />
+            <path d="M5.5 20.5h13" />
+          </svg>
+        </span>
+      )}
       {cats.map((c) =>
         CATEGORY_ICON[c] ? (
           <span key={c} className="fan-icon" title={c}>
