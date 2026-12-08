@@ -14,6 +14,53 @@ type Props = {
   onSelect: (face: HTMLElement) => void;
 };
 
+const ICON_PROPS = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+/** 카테고리별 아이콘: 촬영=카메라, 기획=문서, vibe coding=코드 */
+const CATEGORY_ICON: Record<string, React.ReactNode> = {
+  촬영: (
+    <svg {...ICON_PROPS}>
+      <path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+      <circle cx="12" cy="13.2" r="3.6" />
+    </svg>
+  ),
+  기획: (
+    <svg {...ICON_PROPS}>
+      <path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+      <path d="M14 3v4h4M9 12h6M9 16h6" />
+    </svg>
+  ),
+  "vibe coding": (
+    <svg {...ICON_PROPS}>
+      <path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.4 5.5l-2.8 13" />
+    </svg>
+  ),
+};
+
+/** 카드 왼쪽 위: 이 프로젝트가 속한 분야 아이콘 (여러 분야면 여러 개) */
+function CategoryIcons({ project }: { project: PortfolioProject }) {
+  const cats = [project.category, ...(project.alsoIn ?? [])];
+  return (
+    <span className="fan-icons">
+      {cats.map((c) =>
+        CATEGORY_ICON[c] ? (
+          <span key={c} className="fan-icon" title={c}>
+            {CATEGORY_ICON[c]}
+          </span>
+        ) : null,
+      )}
+    </span>
+  );
+}
+
 /** 카드 앞면 (캐러셀 카드와 전환용 고스트 카드가 공유) */
 export function CardFace({
   project,
@@ -56,6 +103,7 @@ export function CardFace({
           <span className="card-tint" aria-hidden="true" />
         </>
       )}
+      <CategoryIcons project={project} />
       <span className="fan-top">
         <span className="fan-cat">{project.eyebrow ?? project.category}</span>
         {project.period && <span className="fan-period">{project.period}</span>}
