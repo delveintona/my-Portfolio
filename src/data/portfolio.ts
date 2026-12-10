@@ -49,9 +49,11 @@ export type PortfolioProject = {
     video: { type: "youtube" | "vimeo" | "file"; src: string; poster?: string };
   };
   featured?: boolean;
+  /** 보수를 받고 진행한 작업 (카드에 초록 테두리 + 달러 표시) */
+  paid?: boolean;
 };
 
-type Entry = { year: string; text: string }; // year 칸에는 연도/기간 또는 구분 라벨
+type Entry = { year: string; text: string; project?: string }; // project: 누르면 열릴 카드 id / year 칸에는 연도/기간 또는 구분 라벨
 
 export const profile = {
   initials: "delveintona", // 좌측 상단 로고 텍스트
@@ -79,12 +81,12 @@ export const profile = {
     { year: "2020.03 ~ 2023.02", text: "대동세무고등학교 세무회계과 졸업" },
   ] as Entry[],
   awards: [
-    { year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위) — 카카오임팩트 × 고려대학교 세종캠퍼스 (Apro)" },
-    { year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 우수상 — 중국 칭다오 성과공유회 (팀 온동네)" },
-    { year: "2026", text: "UIA 춘천 해커톤 우수상 — 루트임팩트 대표 (『Volume Up!』)" },
+    { year: "2026", text: "Tech for Impact 사회가치상 (최우수상 2위) — 카카오임팩트 × 고려대학교 세종캠퍼스 (Apro)", project: "apro" },
+    { year: "2026", text: "2026 세종한두리캠퍼스 글로벌 리빙랩 우수상 — 중국 칭다오 성과공유회 (팀 온동네)", project: "sejong-rookie-label" },
+    { year: "2026", text: "UIA 춘천 해커톤 우수상 — 루트임팩트 대표 (『Volume Up!』)", project: "volume-up" },
     { year: "2026", text: "제13회 독서PT 대회 장려상 (총상금 610만원) — 고려대학교 세종학술정보원" },
     { year: "2026", text: "일경험 프로젝트 최종 발표 장려상 — 고려대학교 RISE사업단" },
-    { year: "2021", text: "교내 일본어 콘텐츠 제작 장려상 — 대동세무고등학교 (「아무것도 아니야」 뮤직비디오)" },
+    { year: "2021", text: "교내 일본어 콘텐츠 제작 장려상 — 대동세무고등학교 (「아무것도 아니야」 뮤직비디오)", project: "music-video-nothing" },
   ] as Entry[],
   certificates: [
     { year: "2026", text: "ACP Premiere Pro (Adobe)" },
@@ -192,6 +194,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "koyeon-cheer",
+    paid: true,
     cardImage: "/projects/koyeon-cheer-card.webp",
     title: "고연전 불꽃응원단 전담 촬영",
     eyebrow: "Documentation · Cheer Squad",
@@ -271,6 +274,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "short-film-camera",
+    paid: true,
     cardImage: "/projects/short-film-camera-card.webp",
     title: "단편영화 촬영팀",
     eyebrow: "Short Film · Camera Team",
@@ -285,6 +289,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     id: "commercial-camera",
+    paid: true,
     cardImage: "/projects/commercial-camera-card.webp",
     title: "상업 광고 촬영팀",
     eyebrow: "Commercial · Camera Team",
@@ -456,7 +461,13 @@ export const projects: PortfolioProject[] = [
 
 /** featured 우선, 그 안/밖에서는 배열 순서 유지 */
 export function getOrderedProjects(): PortfolioProject[] {
-  return [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)];
+  // 우선순위: ① 유료+수상 ② 유료 ③ 수상 ④ 일반 (같은 단계 안에서는 위 목록 순서 유지)
+  const tier = (p: PortfolioProject) => {
+    const paid = !!p.paid;
+    const award = (p.awards?.length ?? 0) > 0;
+    return paid && award ? 0 : paid ? 1 : award ? 2 : 3;
+  };
+  return projects.map((p, i) => ({ p, i })).sort((a, b) => tier(a.p) - tier(b.p) || a.i - b.i).map((x) => x.p);
 }
 
 const CATEGORY_ORDER = ["촬영", "기획", "vibe coding"];

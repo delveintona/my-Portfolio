@@ -349,38 +349,71 @@ button {
   gap: 4px;
   text-align: right;
 }
-/* 왼쪽 위 분야 아이콘 */
+/* 왼쪽 위 배지: 수상(왕관) · 유료($) · 분야. 마우스를 올리면 뜻이 말풍선으로 나옴 */
 .fan-icons {
   position: absolute;
-  z-index: 2;
+  z-index: 6; /* 어둡게 덮는 층(.card-dim)보다 위 */
   top: max(16px, calc(var(--card-w) * 0.06));
   left: max(16px, calc(var(--card-w) * 0.06));
   display: flex;
   gap: calc(var(--card-w) * 0.022);
 }
 .fan-icon {
+  position: relative;
   display: grid;
   place-items: center;
   width: max(30px, calc(var(--card-w) * 0.13));
   height: max(30px, calc(var(--card-w) * 0.13));
   border-radius: calc(var(--card-w) * 0.03);
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.32);
   color: var(--ink-hi);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-.fan-icon-award {
-  color: #f6c453;
-  border-color: rgba(246, 196, 83, 0.6);
-  background: rgba(40, 28, 0, 0.45);
-}
-.fan-icon-award svg {
-  fill: rgba(246, 196, 83, 0.25);
 }
 .fan-icon svg {
   width: 62%;
   height: 62%;
+}
+.fan-icon-award {
+  color: #f6c453;
+  border-color: rgba(246, 196, 83, 0.7);
+  background: rgba(40, 28, 0, 0.6);
+}
+.fan-icon-award svg {
+  fill: rgba(246, 196, 83, 0.25);
+}
+.fan-icon-paid {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.7);
+  background: rgba(0, 36, 14, 0.6);
+}
+.fan-icon::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 8;
+  width: max-content;
+  max-width: calc(var(--card-w) * 0.8);
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: max(11px, calc(var(--card-w) * 0.037));
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+@media (hover: hover) {
+  .fan-icon:hover::after {
+    opacity: 1;
+    transform: none;
+  }
 }
 .fan-cat {
   font-size: max(10px, calc(var(--card-w) * 0.034));
@@ -1549,7 +1582,6 @@ body {
   object-fit: cover;
   object-position: 50% 40%;
   z-index: 0;
-  filter: saturate(1.12) brightness(0.96);
 }
 .face-front .card-tint {
   position: absolute;
@@ -1581,34 +1613,34 @@ body {
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
 }
-/* 가운데에서 멀어질수록(뒤로 갈수록) 카드와 테두리가 점점 어두워짐 */
-.fan-card .face-front {
-  filter: brightness(max(0.22, calc(1 - var(--ao, 0) * 0.15)));
-  transition: filter 0.45s var(--ease);
+/* 수상=금색 · 유료=초록 · 유료+수상=금색→초록 그라데이션 (조금 더 굵게) */
+.face-front[data-tier] .card-tint::after {
+  padding: 2px;
+}
+.face-front[data-tier="award"] .card-tint::after {
+  background: #f6c453;
+}
+.face-front[data-tier="paid"] .card-tint::after {
+  background: #4ade80;
+}
+.face-front[data-tier="both"] .card-tint::after {
+  background: linear-gradient(135deg, #f6c453 0%, #f6c453 30%, #4ade80 70%, #4ade80 100%);
+}
+/* 가운데에서 멀어질수록(뒤로 갈수록) 카드와 테두리가 점점 어두워짐: 필터 대신 가벼운 검은 막의 투명도만 조절 */
+.card-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background: #000;
+  pointer-events: none;
+  opacity: min(0.78, calc(var(--ao, 0) * 0.15));
+  transition: opacity 0.45s var(--ease);
 }
 .face-front.has-scene .fan-top,
 .face-front.has-scene .fan-mid,
 .face-front.has-scene .fan-num {
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
-}
-
-/* 가운데 카드의 자동 재생 미리보기: 가로 영상을 세로 카드에 꽉 채워 중앙을 보여 줌 */
-.face-front .card-preview {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 100%;
-  width: calc(var(--card-h, 400px) * 1.7778);
-  max-width: none;
-  border: 0;
-  transform: translateX(-50%);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-}
-.face-front .card-preview[data-ready="true"] {
-  opacity: 1;
 }
 
 /* 상세 왼쪽: 대표 사진/영상 + 아래에 하나 더 */

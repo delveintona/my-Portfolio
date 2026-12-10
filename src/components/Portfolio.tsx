@@ -1,14 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { getCategories, getOrderedProjects } from "@/data/portfolio";
 import CardMorph from "./CardMorph";
 import CategoryFilters from "./CategoryFilters";
 import FloatingNavigation, { type NavKey } from "./FloatingNavigation";
-import { AboutDialog, ContactDialog } from "./InfoDialog";
 import ProjectCarousel from "./ProjectCarousel";
 import ProjectDetailDialog from "./ProjectDetailDialog";
 import SiteHeader from "./SiteHeader";
+
+// 처음 화면에는 필요 없는 소개·연락 창은 열 때 불러옴 (첫 로딩을 가볍게)
+const AboutDialog = dynamic(() => import("./InfoDialog").then((m) => m.AboutDialog));
+const ContactDialog = dynamic(() => import("./InfoDialog").then((m) => m.ContactDialog));
 
 type Morph = { id: string; phase: "open" | "close"; from?: DOMRect };
 
@@ -39,6 +43,16 @@ export default function Portfolio() {
     setHiddenId(id);
     setDetailId(id);
     setMorph({ id, phase: "open", from: face.getBoundingClientRect() });
+  };
+  // 어워드 목록에서 항목을 누르면: 소개 창을 닫고 그 카드로 이동해 상세를 엶
+  const openFromAward = (id: string) => {
+    const at = all.findIndex((p) => p.id === id);
+    if (at < 0) return;
+    setPanel(null);
+    setCategory("All");
+    setIndex(at);
+    setHiddenId(id);
+    setDetailId(id);
   };
   const startClose = () => {
     if (detailId) {
@@ -109,7 +123,7 @@ export default function Portfolio() {
           }}
         />
       )}
-      {panel === "about" && <AboutDialog onClose={() => setPanel(null)} />}
+      {panel === "about" && <AboutDialog onClose={() => setPanel(null)} onOpenProject={openFromAward} />}
       {panel === "contact" && <ContactDialog onClose={() => setPanel(null)} />}
     </main>
   );

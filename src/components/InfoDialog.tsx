@@ -5,7 +5,7 @@ import { useState } from "react";
 import { contact, profile } from "@/data/portfolio";
 import Dialog from "./Dialog";
 
-type Entry = { year: string; text: string };
+type Entry = { year: string; text: string; project?: string };
 const TABS = ["PROFILE", "AWARD", "ACTIVITIES", "EXPERIENCE"] as const;
 type Tab = (typeof TABS)[number];
 
@@ -13,16 +13,44 @@ function Placeholder({ children }: { children: React.ReactNode }) {
   return <p className="ph">{children}</p>;
 }
 
-function EntryList({ items, hint }: { items: Entry[]; hint: string }) {
+function EntryList({
+  items,
+  hint,
+  onOpen,
+}: {
+  items: Entry[];
+  hint: string;
+  onOpen?: (projectId: string) => void;
+}) {
   if (items.length === 0) return <Placeholder>{hint}</Placeholder>;
   return (
     <ul className="entries">
-      {items.map((e) => (
-        <li key={e.year + e.text}>
-          <span>{e.year}</span>
-          <span>{e.text}</span>
-        </li>
-      ))}
+      {items.map((e) => {
+        const id = onOpen ? e.project : undefined;
+        return (
+          <li
+            key={e.year + e.text}
+            className={id ? "entry-link" : undefined}
+            role={id ? "button" : undefined}
+            tabIndex={id ? 0 : undefined}
+            title={id ? "누르면 해당 프로젝트 카드가 열립니다" : undefined}
+            onClick={id ? () => onOpen?.(id) : undefined}
+            onKeyDown={
+              id
+                ? (ev) => {
+                    if (ev.key === "Enter" || ev.key === " ") {
+                      ev.preventDefault();
+                      onOpen?.(id);
+                    }
+                  }
+                : undefined
+            }
+          >
+            <span>{e.year}</span>
+            <span>{e.text}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -38,7 +66,7 @@ function Tags({ items, hint }: { items: string[]; hint: string }) {
   );
 }
 
-export function AboutDialog({ onClose }: { onClose: () => void }) {
+export function AboutDialog({ onClose, onOpenProject }: { onClose: () => void; onOpenProject?: (id: string) => void }) {
   const [tab, setTab] = useState<Tab>("PROFILE");
   const aboutIsPlaceholder = profile.about.startsWith("[");
 
@@ -134,7 +162,7 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         {tab === "AWARD" && (
           <div className="about-single">
             <h3 className="sec">AWARD</h3>
-            <EntryList items={profile.awards} hint="[수상 내역을 profile.awards에 입력하세요]" />
+            <EntryList items={profile.awards} hint="[수상 내역을 profile.awards에 입력하세요]" onOpen={onOpenProject} />
             {profile.certificates.length > 0 && (
               <>
                 <h3 className="sec">CERTIFICATES</h3>
