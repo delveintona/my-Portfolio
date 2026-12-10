@@ -13,8 +13,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio — Film & Motion",
-  description: "영상 작업 포트폴리오",
+  title: "delveintona — 2026 Portfolio",
+  description: "정수민의 영상 촬영 · 기획 · 바이브 코딩 포트폴리오",
+  openGraph: {
+    title: "delveintona — 2026 Portfolio",
+    description: "정수민의 영상 촬영 · 기획 · 바이브 코딩 포트폴리오",
+    type: "website",
+    locale: "ko_KR",
+  },
 };
 
 export const viewport = { themeColor: "#0b0b0d", viewportFit: "cover" } as const;
